@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaia Docs</title>
+<style>
+  :root{
+    --ink:#16201c;--muted:#4d5c52;color-scheme:light;--line:#d7e0da;--bg:#edf1ee;--card:#ffffff;--side:#f7f9f7;
+    --accent:#0b6e63;--accent-ink:#ffffff;--accent-soft:#e1efe9;--accent-line:#bcd8cf;
+    --warn:#7c4a05;--warn-soft:#fbf0dc;--danger:#b42318;--danger-soft:#fdecea;
+    --shadow:0 1px 2px rgba(18,32,26,.06),0 8px 24px rgba(18,32,26,.05);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235c6b63' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  html[data-theme="dark"]{
+    --ink:#e9f0ec;--muted:#b2c4b8;color-scheme:dark;--line:#2b3831;--bg:#0f1512;--card:#18211c;--side:#131b16;
+    --accent:#35c9ae;--accent-ink:#05231d;--accent-soft:#14332c;--accent-line:#24544a;
+    --warn:#f0b45a;--warn-soft:#3a2c14;--danger:#ff8a7a;--danger-soft:#3d1d18;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a3b5aa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scrollbar-color:var(--line) transparent}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+  button,input,select,textarea{font:inherit;color:var(--ink)}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:10px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 16px;border-radius:0 0 10px 10px;text-decoration:none;transition:top .15s}
+  .skip:focus{top:0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:active{transform:none}}
+  header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;min-height:57px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:19px;white-space:nowrap}
+  .logo span{color:var(--accent)}
+  #status{font-size:13px;color:var(--muted);white-space:nowrap}
+  .spacer{flex:1}
+  label.small{font-size:12px;color:var(--muted);white-space:nowrap}
+  select{appearance:none;-webkit-appearance:none;background-color:var(--card);background-image:var(--chev);background-repeat:no-repeat;background-position:right 10px center;
+    border:1px solid var(--line);border-radius:9px;padding:0 30px 0 11px;min-height:44px;font-size:14px;cursor:pointer}
+  select:hover{border-color:var(--accent-line)}
+  input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px;font-size:14px;width:100%}
+  input[type=text]:hover,textarea:hover{border-color:var(--accent-line)}
+  .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+  .btn:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .btn.primary:hover{filter:brightness(1.07);background:var(--accent)}
+  .btn.danger{color:var(--danger)}
+  .btn.danger:hover{background:var(--danger-soft);border-color:var(--danger)}
+  .btn.small{min-height:44px;padding:0 11px;font-size:13px;border-radius:8px}
+  .btn:disabled,select:disabled,input:disabled{opacity:.45;cursor:default;transform:none}
+  #docsToggle{display:none}
+  .layout{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:calc(100vh - 57px)}
+  aside{border-right:1px solid var(--line);background:var(--side);padding:14px;display:flex;flex-direction:column;gap:12px;align-content:start}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hint{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+  h3.section{margin:8px 0 6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .doclist{display:flex;flex-direction:column;gap:3px}
+  .docitem{text-align:left;width:100%;min-height:52px;padding:8px 10px;border-radius:9px;border:1px solid transparent;background:transparent}
+  .docitem:hover{background:var(--accent-soft)}
+  .docitem.active{background:var(--accent-soft);border-color:var(--accent-line)}
+  .docitem .t{font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .docitem .m{font-size:12px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .empty{font-size:13px;color:var(--muted);padding:6px 2px;line-height:1.45}
+  main{padding:16px 16px 56px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+  .col{width:min(920px,100%)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:var(--shadow);position:sticky;top:65px;z-index:20}
+  .toolbar .btn{min-height:44px;min-width:44px;padding:0 8px;border-color:transparent;background:transparent}
+  .toolbar .btn:hover{background:var(--accent-soft);border-color:transparent}
+  .toolbar .btn.primary{background:var(--accent);padding:0 16px}
+  .toolbar select{min-height:44px}
+  .toolbar .sep{width:1px;height:24px;background:var(--line);margin:0 3px}
+  .sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 38px 30px;box-shadow:var(--shadow)}
+  #title{width:100%;border:none;background:transparent;font-size:27px;font-weight:800;letter-spacing:-.02em;padding:0 0 4px;min-height:40px;border-radius:0}
+  #title:hover{border-color:transparent}
+  #title:focus{outline:none;box-shadow:0 2px 0 var(--accent-line)}
+  #title:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+  .meta{font-size:12.5px;color:var(--muted);margin:4px 0 16px;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+  .badge{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:999px;padding:3px 9px;font-size:11px;white-space:nowrap}
+  .badge.viewer{background:var(--warn-soft);color:var(--warn)}
+  .badge.resolved{background:var(--accent-soft);color:var(--accent)}
+  .avatars{display:inline-flex;align-items:center}
+  .avatar{width:24px;height:24px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--card);margin-left:-6px}
+  .avatar:first-child{margin-left:0}
+  .presence{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block}
+  .viewerbar{background:var(--warn-soft);color:var(--warn);border-radius:9px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-bottom:14px;display:none}
+  #editor{outline:none;border-radius:8px;font-size:16.5px;line-height:1.68;min-height:300px;overflow-wrap:anywhere}
+  #editor h1{font-size:29px;line-height:1.25;margin:.55em 0 .35em;letter-spacing:-.01em}
+  #editor h2{font-size:22px;line-height:1.3;margin:.7em 0 .3em}
+  #editor h3{font-size:18px;margin:.7em 0 .3em}
+  #editor p{margin:.45em 0}
+  #editor ul,#editor ol{margin:.45em 0;padding-left:1.5em}
+  #editor li{margin:.2em 0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .tabs{display:flex;gap:4px;padding:8px 8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{min-height:44px;padding:0 14px;border:1px solid transparent;border-bottom:none;border-radius:9px 9px 0 0;background:transparent;font-weight:650;font-size:14px;color:var(--muted)}
+  .tab:hover{color:var(--ink);background:var(--accent-soft)}
+  .tab.active{color:var(--accent);background:var(--accent-soft);border-color:var(--line)}
+  .tab .count{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px;margin-left:5px}
+  .tabbody{padding:16px}
+  .tabbody h3{margin:0 0 4px;font-size:15px}
+  .tabbody .sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.45}
+  .sharerow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sharerow input{width:min(360px,100%)}
+  .sharerow select{width:128px}
+  .people{margin-top:14px;display:flex;flex-direction:column}
+  .person{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .person .who{min-width:210px}
+  .person .who b{display:block;font-size:14px}
+  .person .who span{font-size:12.5px;color:var(--muted)}
+  .person select{min-height:44px;width:118px}
+  .comment{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+  .comment:first-of-type{border-top:none}
+  .comment .body{flex:1;min-width:0}
+  .comment .head{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .comment .head b{font-size:14px}
+  .comment .head span{color:var(--muted)}
+  .comment .text{margin:3px 0 7px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+  .comment.resolved .text{color:var(--muted)}
+  .comment .ops{display:flex;gap:6px;flex-wrap:wrap}
+  .composer{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .composer textarea{min-height:64px;resize:vertical;max-width:640px}
+  .composer .row{display:flex;justify-content:flex-start}
+  .version{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .version:first-of-type{border-top:none}
+  .version .vinfo{min-width:min(340px,100%)}
+  .version .vinfo b{font-size:14px;display:block}
+  .version .vinfo span{font-size:12.5px;color:var(--muted)}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16201c;color:#f2f6f3;padding:10px 12px 10px 16px;border-radius:11px;font-size:14px;display:none;max-width:min(92vw,560px);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);align-items:center;gap:12px}
+  html[data-theme="dark"] #toast{background:#e9f0ec;color:#16201c}
+  #toast.error{background:#8f1d12;color:#fff}
+  #toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:44px;padding:0 12px;font-weight:700}
+  #editor:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-line)}
+  .suggestion{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+  .suggestion:first-of-type{border-top:none}
+  .suggestion .body{flex:1;min-width:0}
+  .suggestion .head{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .suggestion .head span{color:var(--muted)}
+  .suggestion .text{max-width:640px;margin:3px 0 7px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--accent-soft);border-radius:8px;padding:8px 10px}
+  .suggestion.decided .text{background:transparent;color:var(--muted);padding-left:0}
+  .suggestion .ops{display:flex;gap:6px;flex-wrap:wrap}
+  dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;max-width:min(440px,92vw);box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(10,18,14,.5)}
+  dialog h2{margin:0 0 12px;font-size:18px}
+  dialog table{border-collapse:collapse;width:100%;font-size:14px}
+  dialog td{padding:7px 0;border-top:1px solid var(--line)}
+  dialog td:first-child{font-weight:700;white-space:nowrap;padding-right:16px}
+  dialog .row{display:flex;justify-content:flex-end;margin-top:16px}
+  #scrim{display:none}
+  @media (max-width:860px){
+    #docsToggle{display:inline-flex}
+    header{gap:8px;padding:8px 10px}
+    .logo{font-size:17px}
+    #status{display:none}
+    label.small{display:none}
+    #shortcutsBtn{display:none}
+    #userSwitch{max-width:158px}
+    .layout{grid-template-columns:minmax(0,1fr)}
+    aside{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);z-index:40;transform:translateX(-105%);transition:transform .2s ease;overflow-y:auto;box-shadow:0 0 40px rgba(0,0,0,.25)}
+    aside.open{transform:none}
+    #scrim{display:block;position:fixed;inset:0;background:rgba(10,18,14,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+    #scrim.open{opacity:1;pointer-events:auto}
+    main{padding:10px 10px 48px}
+    .toolbar{top:63px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .toolbar::-webkit-scrollbar{display:none}
+    .toolbar .btn,.toolbar select{flex:none}
+    .sheet{padding:22px 18px 30px;border-radius:12px}
+    #title{font-size:23px}
+    #editor{font-size:16px}
+    .sharerow input{width:100%}
+    .tabbody{padding:14px 12px}
+    .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:none}
+  }
+  @media print{
+    header,aside,.toolbar,.panel,#toast,#scrim,.viewerbar{display:none!important}
+    body{background:#fff;color:#000}
+    .layout{display:block;min-height:0}
+    main{padding:0;display:block}
+    .col{width:auto}
+    .sheet{border:none;box-shadow:none;border-radius:0;padding:0;min-height:0;background:#fff}
+    #title{color:#000}
+    .meta{color:#444}
+    #editor{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to editor</a>
+<header>
+  <button class="btn small" id="docsToggle" aria-label="Open document list" aria-expanded="false" aria-controls="sidebar">Docs</button>
+  <div class="logo">Ajaia <span>Docs</span></div>
+  <span id="status" role="status" aria-live="polite">Loading</span>
+  <div class="spacer"></div>
+  <button class="btn small" id="shortcutsBtn" aria-haspopup="dialog">Shortcuts</button>
+  <button class="btn small" id="themeToggle" aria-label="Switch color theme">Dark</button>
+  <label class="small" for="userSwitch">Signed in as</label>
+  <select id="userSwitch" aria-label="Switch user"></select>
+</header>
+<div id="scrim"></div>
+
+<div class="layout">
+  <aside id="sidebar" aria-label="Documents">
+    <div class="actions">
+      <button class="btn primary" id="newDoc">New doc</button>
+      <button class="btn" id="uploadBtn">Upload file</button>
+    </div>
+    <input type="file" id="fileInput" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <p class="hint">Upload accepts .txt, .md, and .docx files, up to 200 KB. The file becomes an editable doc.</p>
+    <input type="text" id="search" placeholder="Search docs" aria-label="Search documents">
+    <div>
+      <h3 class="section">Owned by me</h3>
+      <div class="doclist" id="ownedList"></div>
+    </div>
+    <div>
+      <h3 class="section">Shared with me</h3>
+      <div class="doclist" id="sharedList"></div>
+    </div>
+    <p class="hint">Seeded accounts, no password: lens@example.com, maya@example.com, sam@example.com. Switch user at the top right to prove sharing.</p>
+  </aside>
+
+  <main aria-label="Document">
+    <div class="toolbar col" role="toolbar" aria-label="Formatting and document actions">
+      <button class="btn" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+      <button class="btn" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed="false"><i>I</i></button>
+      <button class="btn" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline" aria-pressed="false"><u>U</u></button>
+      <div class="sep"></div>
+      <select id="blockStyle" aria-label="Text style">
+        <option value="p">Normal text</option>
+        <option value="h1">Heading 1</option>
+        <option value="h2">Heading 2</option>
+        <option value="h3">Heading 3</option>
+      </select>
+      <select id="fontSize" aria-label="Text size">
+        <option value="">Text size</option>
+        <option value="2">Small</option>
+        <option value="3">Normal</option>
+        <option value="5">Large</option>
+        <option value="7">Huge</option>
+      </select>
+      <div class="sep"></div>
+      <button class="btn" data-cmd="insertUnorderedList" title="Bulleted list">&#8226; List</button>
+      <button class="btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+      <div class="sep"></div>
+      <button class="btn" id="exportMd" title="Download this doc as Markdown">Markdown</button>
+      <button class="btn" id="exportPdf" title="Print or save this doc as PDF">PDF</button>
+      <div class="sep"></div>
+      <button class="btn primary" id="saveBtn" title="Save (Ctrl+S)">Save</button>
+      <button class="btn danger" id="deleteBtn">Delete</button>
+    </div>
+
+    <section class="sheet col">
+      <input id="title" type="text" value="" aria-label="Document title" maxlength="120">
+      <div class="meta" id="docMeta"></div>
+      <div class="viewerbar" id="viewerBar">You can view and comment on this doc. Ask the owner for editor access to change it.</div>
+      <div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document editor" tabindex="0"></div>
+    </section>
+
+    <section class="panel col">
+      <div class="tabs" role="tablist" aria-label="Document panels">
+        <button class="tab active" data-panel="share" role="tab" id="tab-share" aria-selected="true" aria-controls="panel-share">Share</button>
+        <button class="tab" data-panel="comments" role="tab" id="tab-comments" aria-selected="false" aria-controls="panel-comments" tabindex="-1">Comments<span class="count" id="commentCount" hidden>0</span></button>
+        <button class="tab" data-panel="suggestions" role="tab" id="tab-suggestions" aria-selected="false" aria-controls="panel-suggestions" tabindex="-1">Suggestions<span class="count" id="suggestionCount" hidden>0</span></button>
+        <button class="tab" data-panel="history" role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
+      </div>
+      <div class="tabbody" id="panel-share" role="tabpanel" aria-labelledby="tab-share">
+        <h3>Share this document</h3>
+        <p class="sub">Editors can change the doc. Viewers can read and comment. Only the owner can share, change roles, or delete.</p>
+        <div class="sharerow">
+          <input id="shareEmail" type="text" placeholder="maya@example.com or sam@example.com" aria-label="Email to share with">
+          <select id="shareRole" aria-label="Role for the person you share with">
+            <option value="editor">Editor</option>
+            <option value="viewer">Viewer</option>
+          </select>
+          <button class="btn primary" id="shareBtn">Share</button>
+        </div>
+        <div class="people" id="people"></div>
+      </div>
+      <div class="tabbody" id="panel-comments" role="tabpanel" aria-labelledby="tab-comments" hidden>
+        <h3>Comments</h3>
+        <p class="sub">Anyone with access can comment, including viewers.</p>
+        <div class="composer">
+          <textarea id="commentText" placeholder="Write a comment" aria-label="Write a comment" maxlength="2000"></textarea>
+          <div class="row"><button class="btn primary" id="commentBtn">Post comment</button></div>
+        </div>
+        <div id="commentList"></div>
+      </div>
+      <div class="tabbody" id="panel-suggestions" role="tabpanel" aria-labelledby="tab-suggestions" hidden>
+        <h3>Suggestions</h3>
+        <p class="sub">Anyone with access can suggest text to add, including viewers. The owner or an editor accepts or rejects. Accepted text is added to the doc and kept in History.</p>
+        <div class="composer">
+          <textarea id="suggestionText" placeholder="Suggest text to add to this doc" aria-label="Suggest text to add" maxlength="2000"></textarea>
+          <div class="row"><button class="btn primary" id="suggestionBtn">Send suggestion</button></div>
+        </div>
+        <div id="suggestionList"></div>
+      </div>
+      <div class="tabbody" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <h3>Version history</h3>
+        <p class="sub">A version is kept when the doc changes. Restoring keeps the current doc as a version too, so nothing is lost.</p>
+        <div id="versionList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+  <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+  <table>
+    <tr><td>Ctrl+B</td><td>Bold</td></tr>
+    <tr><td>Ctrl+I</td><td>Italic</td></tr>
+    <tr><td>Ctrl+U</td><td>Underline</td></tr>
+    <tr><td>Ctrl+S</td><td>Save now</td></tr>
+    <tr><td>Ctrl+K</td><td>Search docs</td></tr>
+    <tr><td>Arrow keys</td><td>Move between Share, Comments, Suggestions, History tabs</td></tr>
+    <tr><td>Esc</td><td>Close this box or the document drawer</td></tr>
+  </table>
+  <p class="hint" style="margin-top:10px">On a Mac, use Cmd instead of Ctrl. Formatting shortcuts work in the editor. Viewers stay locked.</p>
+  <div class="row"><button class="btn primary" id="shortcutsClose">Done</button></div>
+</dialog>
+
+<script>
+'use strict';
+var state = { me: null, users: [], owned: [], shared: [], currentId: null, localMode: false, panel: 'share', presence: [] };
+var saveTimer = null, presenceTimer = null;
+var params = new URLSearchParams(location.search);
+
+function $(id){ return document.getElementById(id); }
+function toast(msg, isError, action){
+  var t = $('toast');
+  t.innerHTML = '';
+  var span = document.createElement('span'); span.textContent = msg; t.appendChild(span);
+  if (action){
+    var b = document.createElement('button'); b.textContent = action.label;
+    b.onclick = function(){ t.style.display = 'none'; action.fn(); };
+    t.appendChild(b);
+  }
+  t.className = isError ? 'error' : ''; t.setAttribute('aria-live', isError ? 'assertive' : 'polite'); t.style.display = 'flex';
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = 'none'; }, action ? 10000 : 4200);
+}
+function setStatus(s){ $('status').textContent = s; }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function userById(id){ return state.users.find(function(x){ return x.id === id; }) || { id: id, name: id, email: '', color: '#68736e' }; }
+function userName(id){ return userById(id).name; }
+function allDocs(){ return state.owned.concat(state.shared); }
+function currentDoc(){ return allDocs().find(function(d){ return d.id === state.currentId; }) || null; }
+function canEditDoc(d){ return d && (d.role === 'owner' || d.role === 'editor'); }
+function when(iso){ return new Date(iso).toLocaleString([], { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); }
+function avatar(id){
+  var u = userById(id);
+  return '<span class="avatar" style="background:' + esc(u.color || '#68736e') + '" title="' + esc(u.name) + '">' + esc(u.name.slice(0,1).toUpperCase()) + '</span>';
+}
+
+/* Theme: system first, then the toggle wins and is remembered. */
+function applyTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  $('themeToggle').textContent = theme === 'dark' ? 'Light' : 'Dark';
+}
+(function initTheme(){
+  var saved = params.get('theme') || localStorage.getItem('ajaia-theme');
+  if (!saved) saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+$('themeToggle').addEventListener('click', function(){
+  var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('ajaia-theme', next);
+  applyTheme(next);
+});
+
+/* Same sanitizer as the server: only editor formatting survives. */
+var ALLOWED_TAGS = {h1:1,h2:1,h3:1,p:1,b:1,strong:1,i:1,em:1,u:1,ul:1,ol:1,li:1,br:1,div:1,span:1,font:1,blockquote:1};
+function sanitizeHtml(html){
+  var out = String(html == null ? '' : html);
+  out = out.replace(/<(script|style|iframe|object|embed|form|link|meta|title|noscript)[\s\S]*?(<\/\1\s*>|$)/gi, '');
+  out = out.replace(/<\/?([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^<>]*)?)\s*\/?>/g, function(m, tag, attrs){
+    var t = tag.toLowerCase();
+    if (!ALLOWED_TAGS[t]) return '';
+    if (m.indexOf('</') === 0) return '</' + t + '>';
+    if (t === 'font'){
+      var size = (attrs.match(/size\s*=\s*"?([1-7])"?/i) || [])[1];
+      return size ? '<font size="' + size + '">' : '<font>';
+    }
+    return '<' + t + '>';
+  });
+  return out;
+}
+function textToHtml(text, isMd){
+  var out = [], list = null;
+  function close(){ if(list){ out.push(list==='ul'?'</ul>':'</ol>'); list=null; } }
+  text.replace(/\r\n/g,'\n').split('\n').forEach(function(line){
+    var t = line.trim(); if(!t){ close(); return; }
+    if(isMd && /^#{1,3}\s+/.test(t)){ close(); var n=t.match(/^#{1,3}/)[0].length; out.push('<h'+n+'>'+esc(t.replace(/^#{1,3}\s+/,''))+'</h'+n+'>'); }
+    else if(isMd && /^[-*]\s+/.test(t)){ if(list!=='ul'){close();out.push('<ul>');list='ul';} out.push('<li>'+esc(t.replace(/^[-*]\s+/,''))+'</li>'); }
+    else if(isMd && /^\d+[.)]\s+/.test(t)){ if(list!=='ol'){close();out.push('<ol>');list='ol';} out.push('<li>'+esc(t.replace(/^\d+[.)]\s+/,''))+'</li>'); }
+    else { close(); var h=esc(t); if(isMd){ h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>'); } out.push('<p>'+h+'</p>'); }
+  });
+  close(); return out.join('') || '<p></p>';
+}
+function htmlToMarkdown(title, html){
+  var s = String(html || '');
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '\n# $1\n');
+  s = s.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n## $1\n');
+  s = s.replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '\n### $1\n');
+  s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, function(m, inner, offset, whole){
+    var before = whole.slice(0, offset);
+    var inOl = before.lastIndexOf('<ol') > before.lastIndexOf('</ol>') && before.lastIndexOf('<ol') > before.lastIndexOf('<ul');
+    if (!inOl) return '\n- ' + inner;
+    var n = (before.slice(before.lastIndexOf('<ol')).match(/<li/g) || []).length + 1;
+    return '\n' + n + '. ' + inner;
+  });
+  s = s.replace(/<\/?(ul|ol)[^>]*>/gi, '\n');
+  s = s.replace(/<(b|strong)[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**');
+  s = s.replace(/<(i|em)[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*');
+  s = s.replace(/<u[^>]*>([\s\S]*?)<\/u>/gi, '$1');
+  s = s.replace(/<\/?(p|div|blockquote)[^>]*>/gi, '\n');
+  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+  s = s.split('\n').map(function(l){ return l.trim(); }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return '# ' + title + '\n\n' + s + '\n';
+}
+
+
+/* .docx in the browser, for static mode. Same rules as the server: read the
+   zip central directory, inflate word/document.xml, map paragraphs and runs.
+   Server mode sends the file to the server, which parses it there. */
+async function inflateRaw(bytes){
+  if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot open .docx files. Try .txt or .md, or run the server version.');
+  var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzipEntryClient(buf, wanted){
+  var view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  if (buf.length < 22) throw new Error('That .docx file is not a valid Word document.');
+  var eocd = -1;
+  for (var i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 65536); i--){
+    if (view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('That .docx file is not a valid Word document.');
+  var count = view.getUint16(eocd + 10, true);
+  if (count > 200) throw new Error('That .docx file has too many parts to import safely.');
+  var off = view.getUint32(eocd + 16, true);
+  for (var n = 0; n < count; n++){
+    if (off + 46 > buf.length || view.getUint32(off, true) !== 0x02014b50) throw new Error('That .docx file is damaged and cannot be imported.');
+    var method = view.getUint16(off + 10, true);
+    var compSize = view.getUint32(off + 20, true);
+    var rawSize = view.getUint32(off + 24, true);
+    var nameLen = view.getUint16(off + 28, true);
+    var extraLen = view.getUint16(off + 30, true);
+    var commentLen = view.getUint16(off + 32, true);
+    var localOff = view.getUint32(off + 42, true);
+    var name = new TextDecoder().decode(buf.subarray(off + 46, off + 46 + nameLen));
+    if (name === wanted){
+      if (rawSize > 2*1024*1024) throw new Error('That .docx document is too large to import. Keep it under 200 KB.');
+      if (localOff + 30 > buf.length || view.getUint32(localOff, true) !== 0x04034b50) throw new Error('That .docx file is damaged and cannot be imported.');
+      var start = localOff + 30 + view.getUint16(localOff + 26, true) + view.getUint16(localOff + 28, true);
+      var comp = buf.subarray(start, start + compSize);
+      if (comp.length !== compSize) throw new Error('That .docx file is damaged and cannot be imported.');
+      var raw;
+      try { raw = method === 0 ? comp : await inflateRaw(comp); }
+      catch(e){ throw new Error(e.message && e.message.indexOf('cannot open') >= 0 ? e.message : 'That .docx file is damaged and cannot be imported.'); }
+      if (raw.length !== rawSize) throw new Error('That .docx file is damaged and cannot be imported.');
+      return new TextDecoder().decode(raw);
+    }
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return null;
+}
+function xmlTextClient(s){
+  return String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#x([0-9a-fA-F]+);/g, function(m,h){ return String.fromCodePoint(parseInt(h,16)); })
+    .replace(/&#(\d+);/g, function(m,d){ return String.fromCodePoint(parseInt(d,10)); })
+    .replace(/&amp;/g,'&');
+}
+async function docxToHtmlClient(arrayBuffer){
+  var buf = new Uint8Array(arrayBuffer);
+  var documentXml = await unzipEntryClient(buf, 'word/document.xml');
+  if (!documentXml) throw new Error('That .docx file has no document inside it, so there is nothing to import.');
+  var numberingXml = null;
+  try { numberingXml = await unzipEntryClient(buf, 'word/numbering.xml'); } catch(e){}
+  var kinds = {};
+  if (numberingXml){
+    var abstract = {}, m;
+    var reA = /<w:abstractNum\b[^>]*w:abstractNumId="(\d+)"[^>]*>([\s\S]*?)<\/w:abstractNum>/g;
+    while ((m = reA.exec(numberingXml))){
+      var fmt = (m[2].match(/<w:numFmt[^>]*w:val="([^"]+)"/) || [])[1] || '';
+      abstract[m[1]] = /bullet/i.test(fmt) ? 'ul' : 'ol';
+    }
+    var reN = /<w:num\b[^>]*w:numId="(\d+)"[^>]*>([\s\S]*?)<\/w:num>/g;
+    while ((m = reN.exec(numberingXml))){
+      var absId = (m[2].match(/<w:abstractNumId[^>]*w:val="(\d+)"/) || [])[1];
+      if (absId && abstract[absId]) kinds[m[1]] = abstract[absId];
+    }
+  }
+  var out = [], list = null;
+  function closeList(){ if (list){ out.push(list === 'ul' ? '</ul>' : '</ol>'); list = null; } }
+  var reP = /<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>|<w:p(?:\s[^>]*)?\/>/g, pm;
+  while ((pm = reP.exec(documentXml))){
+    var inner = pm[1] || '';
+    var style = (inner.match(/<w:pStyle[^>]*w:val="([^"]+)"/) || [])[1] || '';
+    var numId = (inner.match(/<w:numPr>[\s\S]*?<w:numId[^>]*w:val="(\d+)"/) || [])[1];
+    var runs = '', reR = /<w:r(?:\s[^>]*)?>([\s\S]*?)<\/w:r>/g, rm;
+    while ((rm = reR.exec(inner))){
+      var rPr = (rm[1].match(/<w:rPr>([\s\S]*?)<\/w:rPr>/) || [])[1] || '';
+      var on = function(tag){
+        var mm = rPr.match(new RegExp('<w:' + tag + '(\\s[^>]*)?/>'));
+        return !!mm && !/w:val="(false|0|off)"/i.test(mm[1] || '');
+      };
+      var text = '', reT = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\s*\/>|<w:br\s*\/>/g, tm;
+      while ((tm = reT.exec(rm[1]))) text += tm[1] !== undefined ? xmlTextClient(tm[1]) : ' ';
+      if (!text) continue;
+      var html = esc(text);
+      if (on('b')) html = '<b>' + html + '</b>';
+      if (on('i')) html = '<i>' + html + '</i>';
+      if (on('u')) html = '<u>' + html + '</u>';
+      runs += html;
+    }
+    if (!runs.trim()){ closeList(); continue; }
+    var heading = style.match(/^Heading([1-6])$/i) || (/^Title$/i.test(style) ? [null,'1'] : null);
+    if (heading){
+      closeList();
+      var level = Math.min(3, parseInt(heading[1], 10));
+      out.push('<h' + level + '>' + runs + '</h' + level + '>');
+    } else if (numId !== undefined || /^List/i.test(style)){
+      var kind = kinds[numId] || (/number|decimal|ordered/i.test(style) ? 'ol' : 'ul');
+      if (list !== kind){ closeList(); out.push(kind === 'ul' ? '<ul>' : '<ol>'); list = kind; }
+      out.push('<li>' + runs + '</li>');
+    } else { closeList(); out.push('<p>' + runs + '</p>'); }
+  }
+  closeList();
+  var html = out.join('');
+  if (!html.replace(/<[^>]+>/g,'').trim()) throw new Error('That .docx file is empty, so there is nothing to import.');
+  return sanitizeHtml(html);
+}
+function bytesToBase64(bytes){
+  var bin = '', chunk = 0x8000;
+  for (var i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+
+/* ---------- local fallback store (static hosting, no server) ---------- */
+/* Same data model and same rules as server.js, kept in browser storage so a
+   reviewer opening the file directly can still try every flow. */
+var LOCAL_KEY = 'ajaia-docs-local-v2';
+var LOCAL_PRESENCE_KEY = 'ajaia-docs-presence-v1';
+function localSeed(){
+  var now = new Date().toISOString();
+  function ver(doc, author, label){ return { id:'v-'+Math.random().toString(36).slice(2,10), title:doc.title, html:doc.html, authorId:author, label:label, createdAt:now }; }
+  var welcome = { id:'doc-welcome', title:'Welcome to Ajaia Docs', ownerId:'lens',
+    sharedWith:[{userId:'maya',role:'editor'}], createdAt:now, updatedAt:now, lastEditedBy:'lens', deletedAt:null,
+    html:'<h1>Start here</h1><p>This is a small document editor built for the Ajaia assessment. Try it:</p><ul><li>Select text and make it <b>bold</b>, <i>italic</i>, or <u>underlined</u></li><li>Turn a line into a heading or a list</li><li>Upload a .txt, .md, or .docx file and it becomes an editable doc</li><li>Share this doc as editor or viewer, then switch user at the top right</li><li>Open Comments, Suggestions, and History below the doc</li></ul><p>Edits stay after a refresh.</p>',
+    comments:[{id:'c-seed',authorId:'maya',text:'Sharing works. I can edit this one.',createdAt:now,resolved:false,resolvedBy:null}], suggestions:[], versions:[] };
+  welcome.versions.push(ver(welcome,'lens','Created'));
+  var notes = { id:'doc-notes', title:'Maya notes', ownerId:'maya',
+    sharedWith:[{userId:'lens',role:'viewer'}], createdAt:now, updatedAt:now, lastEditedBy:'maya', deletedAt:null,
+    html:'<h2>Notes from Maya</h2><p>Lens can read and comment on this because Maya shared it as <b>viewer</b>. It shows under <b>Shared with me</b>, not under Owned.</p><ol><li>Owned docs are yours</li><li>Editors can change shared docs</li><li>Viewers can read and comment only</li></ol>',
+    comments:[], suggestions:[], versions:[] };
+  notes.versions.push(ver(notes,'maya','Created'));
+  return { users:[
+      {id:'lens',name:'Lens',email:'lens@example.com',color:'#0f766e'},
+      {id:'maya',name:'Maya',email:'maya@example.com',color:'#b45309'},
+      {id:'sam',name:'Sam',email:'sam@example.com',color:'#1d4ed8'} ],
+    docs:[welcome, notes] };
+}
+function localDb(){
+  try { var db = JSON.parse(localStorage.getItem(LOCAL_KEY)); if (db && db.docs) {
+    db.docs.forEach(function(d){ if (!Array.isArray(d.suggestions)) d.suggestions = []; if (!Array.isArray(d.comments)) d.comments = []; });
+    return db; } } catch(e){}
+  var seeded = localSeed();
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(seeded));
+  return seeded;
+}
+function localSave(db){ localStorage.setItem(LOCAL_KEY, JSON.stringify(db)); }
+function localPresence(docId){
+  var all = {};
+  try { all = JSON.parse(localStorage.getItem(LOCAL_PRESENCE_KEY)) || {}; } catch(e){}
+  var room = all[docId] || {}, cutoff = Date.now() - 15000, out = [];
+  Object.keys(room).forEach(function(userId){
+    if (room[userId].lastSeen >= cutoff) out.push({ userId:userId, mode:room[userId].mode, lastSeen:room[userId].lastSeen });
+  });
+  return out;
+}
+function localApi(method, path, body){
+  var db = localDb(), me = state.me.id;
+  function roleOf(d){ if (d.ownerId === me) return 'owner'; var s = d.sharedWith.find(function(x){ return x.userId === me; }); return s ? s.role : null; }
+  function pub(d){
+    var c = JSON.parse(JSON.stringify(d));
+    c.access = d.ownerId === me ? 'owner' : 'shared';
+    c.role = roleOf(d);
+    c.versions = d.versions.map(function(v){ return { id:v.id, title:v.title, authorId:v.authorId, label:v.label, createdAt:v.createdAt }; });
+    c.presence = localPresence(d.id);
+    return c;
+  }
+  function fail(msg){ throw new Error(msg); }
+  function snapshot(d, label, force, always){
+    var last = d.versions[d.versions.length - 1];
+    if (!always && last && last.title === d.title && last.html === d.html) return;
+    if (!force && last && Date.now() - Date.parse(last.createdAt) < 5000) return;
+    d.versions.push({ id:'v-'+Math.random().toString(36).slice(2,10), title:d.title, html:d.html, authorId:me, label:label, createdAt:new Date().toISOString() });
+    if (d.versions.length > 50) d.versions.splice(0, d.versions.length - 50);
+  }
+  function newDoc(title, html){
+    var now = new Date().toISOString();
+    var d = { id:'doc-'+Math.random().toString(36).slice(2,10), title:title, ownerId:me, sharedWith:[],
+      createdAt:now, updatedAt:now, lastEditedBy:me, deletedAt:null, html:html, comments:[], suggestions:[], versions:[] };
+    d.versions.push({ id:'v-'+Math.random().toString(36).slice(2,10), title:title, html:html, authorId:me, label:'Created', createdAt:now });
+    return d;
+  }
+  if (method === 'GET' && path === '/api/state'){
+    var vis = db.docs.filter(function(d){ return !d.deletedAt && roleOf(d); });
+    return { me: db.users.find(function(u){ return u.id === me; }), users: db.users,
+      owned: vis.filter(function(d){ return d.ownerId === me; }).map(pub),
+      shared: vis.filter(function(d){ return d.ownerId !== me; }).map(pub) };
+  }
+  if (method === 'POST' && path === '/api/docs'){
+    var doc = newDoc((body.title || '').trim().slice(0,120) || 'Untitled document',
+      sanitizeHtml(body.html && body.html.trim() ? body.html : '<p>Start writing here.</p>'));
+    db.docs.unshift(doc); localSave(db); return { doc: pub(doc) };
+  }
+  if (method === 'POST' && path === '/api/upload'){
+    var ext = (body.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
+    if (ext !== '.txt' && ext !== '.md' && ext !== '.docx') fail('Only .txt, .md, and .docx files are supported. You sent ' + (ext || 'a file with no extension') + '.');
+    if (ext === '.docx'){
+      if (!body.html || !body.html.replace(/<[^>]+>/g,'').trim()) fail('That .docx file is empty, so there is nothing to import.');
+      var docxDoc = newDoc(body.name.replace(/\.docx$/i,'').trim().slice(0,120) || 'Imported document', sanitizeHtml(body.html));
+      db.docs.unshift(docxDoc); localSave(db); return { doc: pub(docxDoc) };
+    }
+    if (!body.content || !body.content.trim()) fail('That file is empty, so there is nothing to import.');
+    if (body.content.length > 200*1024) fail('File is too large. Keep uploads under 200 KB.');
+    var doc2 = newDoc(body.name.replace(/\.(txt|md|docx)$/i,'').trim().slice(0,120) || 'Imported document', textToHtml(body.content, ext === '.md'));
+    db.docs.unshift(doc2); localSave(db); return { doc: pub(doc2) };
+  }
+  var m = path.match(/^\/api\/docs\/([^/]+)(\/.*)?$/);
+  if (m){
+    var d = db.docs.find(function(x){ return x.id === m[1]; });
+    if (!d) fail('Document not found.');
+    var rest = m[2] || '';
+    if (method === 'POST' && rest === '/undo-delete'){
+      if (d.ownerId !== me) fail('Only the owner can undo a delete.');
+      if (!d.deletedAt) fail('This document is not deleted.');
+      d.deletedAt = null; localSave(db); return { doc: pub(d) };
+    }
+    if (d.deletedAt) fail('Document not found.');
+    var role = roleOf(d);
+    if (!role) fail('You do not have access to this document.');
+    var editable = role === 'owner' || role === 'editor';
+    if (method === 'PUT' && rest === ''){
+      if (!editable) fail('You are a viewer on this document. Ask the owner for editor access.');
+      if (body.title !== undefined){ if (!body.title.trim()) fail('Title cannot be empty.'); d.title = body.title.trim().slice(0,120); }
+      if (body.html !== undefined) d.html = sanitizeHtml(body.html);
+      d.updatedAt = new Date().toISOString(); d.lastEditedBy = me;
+      snapshot(d, body.forceVersion ? 'Saved' : 'Autosave', !!body.forceVersion);
+      localSave(db); return { doc: pub(d) };
+    }
+    if (method === 'DELETE' && rest === ''){
+      if (d.ownerId !== me) fail('Only the owner can delete this document.');
+      d.deletedAt = new Date().toISOString(); localSave(db); return { deleted: d.id, undo: true };
+    }
+    if (rest === '/share' && (method === 'POST' || method === 'PATCH' || method === 'DELETE')){
+      if (d.ownerId !== me) fail('Only the owner can share this document.');
+      var target = db.users.find(function(u){ return u.id === body.userId || u.email === String(body.email || '').trim().toLowerCase(); });
+      if (!target) fail('No user with that email. Try maya@example.com or sam@example.com.');
+      if (target.id === d.ownerId) fail('The owner already has access.');
+      if (method === 'DELETE') d.sharedWith = d.sharedWith.filter(function(s){ return s.userId !== target.id; });
+      else {
+        var newRole = body.role === 'viewer' ? 'viewer' : 'editor';
+        var existing = d.sharedWith.find(function(s){ return s.userId === target.id; });
+        if (existing) existing.role = newRole; else d.sharedWith.push({ userId: target.id, role: newRole });
+      }
+      d.updatedAt = new Date().toISOString(); localSave(db);
+      return { doc: pub(d), sharedWithUser: target };
+    }
+    if (method === 'POST' && rest === '/comments'){
+      var text = String(body.text || '').trim().slice(0, 2000);
+      if (!text) fail('Write a comment first.');
+      var comment = { id:'c-'+Math.random().toString(36).slice(2,10), authorId:me, text:text, createdAt:new Date().toISOString(), resolved:false, resolvedBy:null };
+      d.comments.push(comment); localSave(db); return { comment: comment, doc: pub(d) };
+    }
+    var cm = rest.match(/^\/comments\/([^/]+)$/);
+    if (cm && (method === 'PATCH' || method === 'DELETE')){
+      var c = d.comments.find(function(x){ return x.id === cm[1]; });
+      if (!c) fail('Comment not found.');
+      if (c.authorId !== me && d.ownerId !== me) fail('Only the comment author or the owner can change this comment.');
+      if (method === 'DELETE') d.comments = d.comments.filter(function(x){ return x.id !== c.id; });
+      else { c.resolved = !!body.resolved; c.resolvedBy = c.resolved ? me : null; }
+      localSave(db); return { doc: pub(d) };
+    }
+
+    if (method === 'POST' && rest === '/suggestions'){
+      var stext = String(body.text || '').trim().slice(0, 2000);
+      if (!stext) fail('Write the suggested text first.');
+      var suggestion = { id:'s-'+Math.random().toString(36).slice(2,10), authorId:me, text:stext, createdAt:new Date().toISOString(), status:'pending', decidedBy:null, decidedAt:null };
+      d.suggestions.push(suggestion); localSave(db); return { suggestion: suggestion, doc: pub(d) };
+    }
+    var sm = rest.match(/^\/suggestions\/([^/]+)\/(accept|reject)$/);
+    if (sm && method === 'POST'){
+      if (!editable) fail('Only the owner or an editor can accept or reject suggestions.');
+      var sg = d.suggestions.find(function(x){ return x.id === sm[1]; });
+      if (!sg) fail('Suggestion not found.');
+      if (sg.status !== 'pending') fail('That suggestion was already decided.');
+      sg.status = sm[2] === 'accept' ? 'accepted' : 'rejected';
+      sg.decidedBy = me; sg.decidedAt = new Date().toISOString();
+      if (sm[2] === 'accept'){
+        d.html = sanitizeHtml(d.html + '<p>' + esc(sg.text) + '</p>');
+        d.updatedAt = new Date().toISOString(); d.lastEditedBy = me;
+        snapshot(d, 'Suggestion accepted', true, true);
+      }
+      localSave(db); return { doc: pub(d) };
+    }
+    var sd = rest.match(/^\/suggestions\/([^/]+)$/);
+    if (sd && method === 'DELETE'){
+      var sg2 = d.suggestions.find(function(x){ return x.id === sd[1]; });
+      if (!sg2) fail('Suggestion not found.');
+      if (sg2.authorId !== me && d.ownerId !== me) fail('Only the suggestion author or the owner can withdraw it.');
+      if (sg2.status !== 'pending') fail('That suggestion was already decided.');
+      d.suggestions = d.suggestions.filter(function(x){ return x.id !== sg2.id; });
+      localSave(db); return { doc: pub(d) };
+    }
+    var vm = rest.match(/^\/versions\/([^/]+)\/restore$/);
+    if (vm && method === 'POST'){
+      if (!editable) fail('Viewers cannot restore versions. Ask the owner for editor access.');
+      var v = d.versions.find(function(x){ return x.id === vm[1]; });
+      if (!v) fail('Version not found.');
+      snapshot(d, 'Before restore', true);
+      d.title = v.title; d.html = v.html; d.updatedAt = new Date().toISOString(); d.lastEditedBy = me;
+      snapshot(d, 'Restored', true, true);
+      localSave(db); return { doc: pub(d) };
+    }
+    if (method === 'POST' && rest === '/presence'){
+      var all = {};
+      try { all = JSON.parse(localStorage.getItem(LOCAL_PRESENCE_KEY)) || {}; } catch(e){}
+      if (!all[d.id]) all[d.id] = {};
+      all[d.id][me] = { mode: body.mode === 'editing' && editable ? 'editing' : 'viewing', lastSeen: Date.now() };
+      localStorage.setItem(LOCAL_PRESENCE_KEY, JSON.stringify(all));
+      return { presence: localPresence(d.id), role: role };
+    }
+  }
+  fail('Not found.');
+}
+
+async function api(method, path, body){
+  if (state.localMode) return localApi(method, path, body || {});
+  var res = await fetch(path, {
+    method: method,
+    headers: { 'Content-Type': 'application/json', 'x-user-id': state.me ? state.me.id : 'lens' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  var data = await res.json().catch(function(){ return {}; });
+  if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+  return data;
+}
+function replaceDoc(doc){
+  var list = doc.access === 'owner' ? state.owned : state.shared;
+  var other = doc.access === 'owner' ? state.shared : state.owned;
+  var i = list.findIndex(function(x){ return x.id === doc.id; });
+  if (i >= 0) list[i] = doc; else list.unshift(doc);
+  var j = other.findIndex(function(x){ return x.id === doc.id; });
+  if (j >= 0) other.splice(j, 1);
+}
+
+
+/* ---------- rendering ---------- */
+function renderLists(){
+  var q = $('search').value.trim().toLowerCase();
+  function fill(el, docs, emptyText){
+    el.innerHTML = '';
+    var shown = docs.filter(function(d){ return !q || d.title.toLowerCase().indexOf(q) >= 0; });
+    if (!shown.length){ el.innerHTML = '<div class="empty">' + (q ? 'No docs match that search.' : emptyText) + '</div>'; return; }
+    shown.forEach(function(d){
+      var b = document.createElement('button');
+      b.className = 'docitem' + (d.id === state.currentId ? ' active' : '');
+      var open = d.comments.filter(function(c){ return !c.resolved; }).length;
+      b.innerHTML = '<div class="t">' + esc(d.title) + '</div><div class="m"><span>' + esc(userName(d.ownerId)) +
+        '</span><span>' + when(d.updatedAt) + '</span><span class="badge' + (d.role === 'viewer' ? ' viewer' : '') + '">' +
+        esc(d.role) + '</span>' + (open ? '<span>' + open + ' open comment' + (open > 1 ? 's' : '') + '</span>' : '') + '</div>';
+      b.onclick = function(){ openDoc(d.id); closeSidebar(); };
+      el.appendChild(b);
+    });
+  }
+  fill($('ownedList'), state.owned, 'No docs yet. Create one.');
+  fill($('sharedList'), state.shared, 'Nothing shared with you yet.');
+}
+function presenceHtml(d){
+  var people = state.presence.length ? state.presence : (d.presence || []);
+  if (!people.length) return '';
+  var names = people.map(function(p){
+    return userName(p.userId) + (p.mode === 'editing' ? ' is editing' : ' is viewing');
+  }).join(', ');
+  return '<span class="presence"><span class="avatars">' + people.map(function(p){ return avatar(p.userId); }).join('') +
+    '</span><span class="dot"></span><span>' + esc(names) + '</span></span>';
+}
+function renderMeta(d){
+  var words = $('editor').innerText.trim() ? $('editor').innerText.trim().split(/\s+/).length : 0;
+  $('docMeta').innerHTML =
+    '<span class="badge' + (d.role === 'viewer' ? ' viewer' : '') + '">' +
+      (d.role === 'owner' ? 'You own this' : d.role === 'editor' ? 'Shared with you, editor' : 'Shared with you, viewer') + '</span>' +
+    '<span>Owner: ' + esc(userName(d.ownerId)) + '</span>' +
+    '<span>Last edited by ' + esc(userName(d.lastEditedBy || d.ownerId)) + ', ' + when(d.updatedAt) + '</span>' +
+    '<span>' + words + ' word' + (words === 1 ? '' : 's') + '</span>' + presenceHtml(d);
+}
+function renderPeople(d){
+  var rows = ['<div class="person">' + avatar(d.ownerId) + '<div class="who"><b>' + esc(userName(d.ownerId)) +
+    (d.ownerId === state.me.id ? ' (you)' : '') + '</b><span>' + esc(userById(d.ownerId).email) + '</span></div>' +
+    '<span class="badge">owner</span></div>'];
+  d.sharedWith.forEach(function(s){
+    var u = userById(s.userId);
+    var controls;
+    if (d.role === 'owner'){
+      controls = '<select data-role-for="' + esc(s.userId) + '" aria-label="Role for ' + esc(u.name) + '">' +
+        '<option value="editor"' + (s.role === 'editor' ? ' selected' : '') + '>Editor</option>' +
+        '<option value="viewer"' + (s.role === 'viewer' ? ' selected' : '') + '>Viewer</option></select>' +
+        '<button class="btn small danger" data-remove-share="' + esc(s.userId) + '">Remove</button>';
+    } else {
+      controls = '<span class="badge' + (s.role === 'viewer' ? ' viewer' : '') + '">' + esc(s.role) + '</span>';
+    }
+    rows.push('<div class="person">' + avatar(s.userId) + '<div class="who"><b>' + esc(u.name) +
+      (s.userId === state.me.id ? ' (you)' : '') + '</b><span>' + esc(u.email) + '</span></div>' + controls + '</div>');
+  });
+  if (!d.sharedWith.length) rows.push('<p class="hint" style="margin-top:12px">Not shared with anyone yet.</p>');
+  $('people').innerHTML = rows.join('');
+  $('people').querySelectorAll('[data-role-for]').forEach(function(sel){
+    sel.addEventListener('change', async function(){
+      try {
+        var out = await api('PATCH', '/api/docs/' + d.id + '/share', { userId: sel.dataset.roleFor, role: sel.value });
+        replaceDoc(out.doc); renderAll();
+        toast(userName(sel.dataset.roleFor) + ' is now ' + sel.value + '.');
+      } catch(e){ toast(e.message, true); renderAll(); }
+    });
+  });
+  $('people').querySelectorAll('[data-remove-share]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      try {
+        var out = await api('DELETE', '/api/docs/' + d.id + '/share', { userId: btn.dataset.removeShare });
+        replaceDoc(out.doc); renderAll();
+        toast('Removed ' + userName(btn.dataset.removeShare) + ' from this doc.');
+      } catch(e){ toast(e.message, true); }
+    });
+  });
+}
+function renderComments(d){
+  var open = d.comments.filter(function(c){ return !c.resolved; }).length;
+  var badge = $('commentCount');
+  badge.hidden = open === 0;
+  badge.textContent = open;
+  if (!d.comments.length){
+    $('commentList').innerHTML = '<p class="empty">No comments yet. Start the conversation.</p>';
+    return;
+  }
+  var sorted = d.comments.slice().sort(function(a, b){
+    if (a.resolved !== b.resolved) return a.resolved ? 1 : -1;
+    return Date.parse(b.createdAt) - Date.parse(a.createdAt);
+  });
+  $('commentList').innerHTML = sorted.map(function(c){
+    var mine = c.authorId === state.me.id || d.ownerId === state.me.id;
+    return '<div class="comment' + (c.resolved ? ' resolved' : '') + '">' + avatar(c.authorId) +
+      '<div class="body"><div class="head"><b>' + esc(userName(c.authorId)) + '</b><span>' + when(c.createdAt) + '</span>' +
+      (c.resolved ? '<span class="badge resolved">Resolved</span>' : '') + '</div>' +
+      '<p class="text">' + esc(c.text) + '</p>' +
+      (mine ? '<div class="ops"><button class="btn small" data-resolve="' + esc(c.id) + '">' + (c.resolved ? 'Reopen' : 'Resolve') + '</button>' +
+        '<button class="btn small danger" data-delete-comment="' + esc(c.id) + '">Delete</button></div>' : '') +
+      '</div></div>';
+  }).join('');
+  $('commentList').querySelectorAll('[data-resolve]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var c = d.comments.find(function(x){ return x.id === btn.dataset.resolve; });
+      try {
+        var out = await api('PATCH', '/api/docs/' + d.id + '/comments/' + c.id, { resolved: !c.resolved });
+        replaceDoc(out.doc); renderAll();
+      } catch(e){ toast(e.message, true); }
+    });
+  });
+  $('commentList').querySelectorAll('[data-delete-comment]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      try {
+        var out = await api('DELETE', '/api/docs/' + d.id + '/comments/' + btn.dataset.deleteComment);
+        replaceDoc(out.doc); renderAll();
+        toast('Comment deleted.');
+      } catch(e){ toast(e.message, true); }
+    });
+  });
+}
+
+function renderSuggestions(d){
+  var pending = (d.suggestions || []).filter(function(x){ return x.status === 'pending'; }).length;
+  var badge = $('suggestionCount');
+  badge.hidden = pending === 0;
+  badge.textContent = pending;
+  if (!d.suggestions || !d.suggestions.length){
+    $('suggestionList').innerHTML = '<p class="empty">No suggestions yet. Viewers can suggest text here instead of editing directly.</p>';
+    return;
+  }
+  var sorted = d.suggestions.slice().sort(function(a, b){
+    if ((a.status === 'pending') !== (b.status === 'pending')) return a.status === 'pending' ? -1 : 1;
+    return Date.parse(b.createdAt) - Date.parse(a.createdAt);
+  });
+  $('suggestionList').innerHTML = sorted.map(function(x){
+    var ops = '';
+    if (x.status === 'pending' && canEditDoc(d)){
+      ops = '<div class="ops"><button class="btn small primary" data-accept="' + esc(x.id) + '">Accept and add</button>' +
+        '<button class="btn small danger" data-reject="' + esc(x.id) + '">Reject</button></div>';
+    } else if (x.status === 'pending' && (x.authorId === state.me.id || d.ownerId === state.me.id)){
+      ops = '<div class="ops"><button class="btn small danger" data-withdraw="' + esc(x.id) + '">Withdraw</button></div>';
+    }
+    return '<div class="suggestion' + (x.status === 'pending' ? '' : ' decided') + '">' + avatar(x.authorId) +
+      '<div class="body"><div class="head"><b>' + esc(userName(x.authorId)) + '</b><span>' + when(x.createdAt) + '</span>' +
+      '<span class="badge' + (x.status === 'rejected' ? ' viewer' : '') + '">' + esc(x.status) + '</span>' +
+      (x.decidedBy ? '<span>by ' + esc(userName(x.decidedBy)) + '</span>' : '') + '</div>' +
+      '<p class="text">' + esc(x.text) + '</p>' + ops + '</div></div>';
+  }).join('');
+  function decide(attr, action){
+    $('suggestionList').querySelectorAll('[' + attr + ']').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        try {
+          var out = action === 'withdraw'
+            ? await api('DELETE', '/api/docs/' + d.id + '/suggestions/' + btn.getAttribute(attr))
+            : await api('POST', '/api/docs/' + d.id + '/suggestions/' + btn.getAttribute(attr) + '/' + action);
+          replaceDoc(out.doc);
+          if (action === 'accept'){ $('editor').innerHTML = sanitizeHtml(out.doc.html); $('title').value = out.doc.title; }
+          renderAll();
+          toast(action === 'accept' ? 'Suggestion added to the doc. It is in History too.'
+            : action === 'reject' ? 'Suggestion rejected.' : 'Suggestion withdrawn.');
+        } catch(e){ toast(e.message, true); }
+      });
+    });
+  }
+  decide('data-accept', 'accept');
+  decide('data-reject', 'reject');
+  decide('data-withdraw', 'withdraw');
+}
+function renderHistory(d){
+  var versions = d.versions.slice().reverse();
+  if (!versions.length){ $('versionList').innerHTML = '<p class="empty">No versions yet.</p>'; return; }
+  $('versionList').innerHTML = versions.map(function(v, i){
+    return '<div class="version"><div class="vinfo"><b>' + esc(v.label) + (i === 0 ? ' (current)' : '') + '</b>' +
+      '<span>' + esc(v.title) + ' &middot; ' + esc(userName(v.authorId)) + ' &middot; ' + when(v.createdAt) + '</span></div>' +
+      (i === 0 ? '' : '<button class="btn small" data-restore="' + esc(v.id) + '"' + (canEditDoc(d) ? '' : ' disabled title="Viewers cannot restore"') + '>Restore</button>') +
+      '</div>';
+  }).join('');
+  $('versionList').querySelectorAll('[data-restore]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      if (!confirm('Restore this version? The current doc is kept in History too.')) return;
+      try {
+        var out = await api('POST', '/api/docs/' + d.id + '/versions/' + btn.dataset.restore + '/restore');
+        replaceDoc(out.doc);
+        $('title').value = out.doc.title;
+        $('editor').innerHTML = sanitizeHtml(out.doc.html);
+        renderAll();
+        toast('Version restored. The doc you replaced is still in History.');
+      } catch(e){ toast(e.message, true); }
+    });
+  });
+}
+function renderDoc(){
+  var d = currentDoc();
+  var editable = canEditDoc(d);
+  $('editor').contentEditable = editable ? 'true' : 'false';
+  $('title').disabled = !editable;
+  $('saveBtn').disabled = !editable;
+  $('deleteBtn').disabled = !d || d.role !== 'owner';
+  $('shareBtn').disabled = !d || d.role !== 'owner';
+  $('shareEmail').disabled = !d || d.role !== 'owner';
+  $('shareRole').disabled = !d || d.role !== 'owner';
+  $('commentBtn').disabled = !d;
+  $('suggestionBtn').disabled = !d;
+  document.querySelectorAll('[data-cmd]').forEach(function(b){ b.disabled = !editable; });
+  $('blockStyle').disabled = !editable;
+  $('fontSize').disabled = !editable;
+  $('viewerBar').style.display = d && d.role === 'viewer' ? 'block' : 'none';
+  if (!d){
+    $('title').value = '';
+    $('editor').innerHTML = '<p>Create a doc or open one from the list.</p>';
+    $('docMeta').textContent = '';
+    $('people').innerHTML = ''; $('commentList').innerHTML = ''; $('versionList').innerHTML = ''; $('suggestionList').innerHTML = '';
+    $('commentCount').hidden = true; $('suggestionCount').hidden = true;
+    return;
+  }
+  if (document.activeElement !== $('title')) $('title').value = d.title;
+  if (document.activeElement !== $('editor')) $('editor').innerHTML = sanitizeHtml(d.html);
+  renderMeta(d);
+  renderPeople(d);
+  renderComments(d);
+  renderSuggestions(d);
+  renderHistory(d);
+}
+function renderUsers(){
+  var sel = $('userSwitch'); sel.innerHTML = '';
+  state.users.forEach(function(u){
+    var o = document.createElement('option'); o.value = u.id;
+    o.textContent = u.name; o.title = u.email;
+    if (state.me && u.id === state.me.id) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function renderAll(){ renderUsers(); renderLists(); renderDoc(); }
+
+async function refresh(keepId){
+  var data = await api('GET', '/api/state');
+  state.me = data.me; state.users = data.users; state.owned = data.owned; state.shared = data.shared;
+  var wanted = keepId || params.get('doc');
+  if (!wanted || !allDocs().find(function(d){ return d.id === wanted; })){
+    var first = state.owned[0] || state.shared[0];
+    state.currentId = first ? first.id : null;
+  } else state.currentId = wanted;
+  var d = currentDoc();
+  state.presence = d ? (d.presence || []) : [];
+  renderAll();
+  heartbeat();
+}
+function openDoc(id){
+  state.currentId = id;
+  var d = currentDoc();
+  state.presence = d ? (d.presence || []) : [];
+  renderLists(); renderDoc();
+  setStatus(state.localMode ? 'Saved in this browser' : 'Saved');
+  heartbeat();
+}
+async function save(showToast, forceVersion){
+  var d = currentDoc(); if (!d || !canEditDoc(d)) return;
+  var title = $('title').value.trim();
+  if (!title){ toast('Title cannot be empty.', true); $('title').value = d.title; return; }
+  setStatus('Saving');
+  try {
+    var out = await api('PUT', '/api/docs/' + d.id, { title: title, html: $('editor').innerHTML, forceVersion: !!forceVersion });
+    replaceDoc(out.doc);
+    renderLists(); renderMeta(out.doc); renderHistory(out.doc);
+    setStatus(state.localMode ? 'Saved in this browser' : 'Saved');
+    if (showToast) toast('Saved. Refresh the page and it will still be here.');
+  } catch(e){ setStatus('Save failed'); toast(e.message, true); }
+}
+function queueSave(){
+  if (!canEditDoc(currentDoc())) return;
+  setStatus('Unsaved changes');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ save(false, false); }, 900);
+}
+
+/* Presence: heartbeat while a doc is open. Shows who is here now.
+   It does not merge live edits. Last save wins, History keeps both. */
+async function heartbeat(){
+  var d = currentDoc(); if (!d) return;
+  var editing = canEditDoc(d) && (document.activeElement === $('editor') || document.activeElement === $('title'));
+  try {
+    var out = await api('POST', '/api/docs/' + d.id + '/presence', { mode: editing ? 'editing' : 'viewing' });
+    state.presence = out.presence;
+    var cur = currentDoc();
+    if (cur && cur.id === d.id) renderMeta(cur);
+  } catch(e){ /* presence is best effort */ }
+}
+presenceTimer = setInterval(heartbeat, 5000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) heartbeat(); });
+
+/* ---------- events ---------- */
+document.querySelectorAll('[data-cmd]').forEach(function(btn){
+  btn.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  btn.addEventListener('click', function(){
+    document.execCommand(btn.dataset.cmd, false, null);
+    $('editor').focus(); queueSave();
+  });
+});
+$('blockStyle').addEventListener('change', function(){
+  document.execCommand('formatBlock', false, this.value);
+  $('editor').focus(); queueSave();
+});
+$('fontSize').addEventListener('change', function(){
+  if (this.value) document.execCommand('fontSize', false, this.value);
+  this.value = ''; $('editor').focus(); queueSave();
+});
+$('editor').addEventListener('input', queueSave);
+$('editor').addEventListener('focus', heartbeat);
+$('editor').addEventListener('blur', heartbeat);
+$('title').addEventListener('input', queueSave);
+$('saveBtn').addEventListener('click', function(){ save(true, true); });
+$('search').addEventListener('input', renderLists);
+
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){ showPanel(tab.dataset.panel); });
+});
+function showPanel(name, focusTab){
+  state.panel = name;
+  document.querySelectorAll('.tab').forEach(function(t){
+    var active = t.dataset.panel === name;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+    t.tabIndex = active ? 0 : -1;
+    if (active && focusTab) t.focus();
+  });
+  ['share', 'comments', 'suggestions', 'history'].forEach(function(p){ $('panel-' + p).hidden = p !== name; });
+}
+document.querySelector('.tabs').addEventListener('keydown', function(e){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  var next = null;
+  if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+  else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+  else if (e.key === 'Home') next = tabs[0];
+  else if (e.key === 'End') next = tabs[tabs.length - 1];
+  if (next){ e.preventDefault(); showPanel(next.dataset.panel, true); }
+});
+if (params.get('panel')) showPanel(params.get('panel'));
+
+function closeSidebar(){
+  $('sidebar').classList.remove('open'); $('scrim').classList.remove('open');
+  $('docsToggle').setAttribute('aria-expanded', 'false');
+}
+$('docsToggle').addEventListener('click', function(){
+  var open = $('sidebar').classList.toggle('open');
+  $('scrim').classList.toggle('open', open);
+  $('docsToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) $('search').focus();
+});
+$('scrim').addEventListener('click', closeSidebar);
+
+$('newDoc').addEventListener('click', async function(){
+  try {
+    var out = await api('POST', '/api/docs', { title: 'Untitled document' });
+    await refresh(out.doc.id);
+    closeSidebar();
+    $('title').focus(); $('title').select();
+    toast('New doc created. Rename it at the top.');
+  } catch(e){ toast(e.message, true); }
+});
+
+$('uploadBtn').addEventListener('click', function(){ $('fileInput').click(); });
+$('fileInput').addEventListener('change', async function(){
+  var file = this.files[0]; this.value = '';
+  if (!file) return;
+  var ext = (file.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
+  if (ext !== '.txt' && ext !== '.md' && ext !== '.docx'){ toast('Only .txt, .md, and .docx files are supported. You sent ' + (ext || 'a file with no extension') + '.', true); return; }
+  if (file.size > 200*1024){ toast('File is too large. Keep uploads under 200 KB.', true); return; }
+  try {
+    var out;
+    if (ext === '.docx'){
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      if (!bytes.length){ toast('That file is empty, so there is nothing to import.', true); return; }
+      if (state.localMode){
+        out = await api('POST', '/api/upload', { name: file.name, html: await docxToHtmlClient(bytes.buffer) });
+      } else {
+        out = await api('POST', '/api/upload', { name: file.name, contentBase64: bytesToBase64(bytes) });
+      }
+    } else {
+      var content = await file.text();
+      if (!content.trim()){ toast('That file is empty, so there is nothing to import.', true); return; }
+      out = await api('POST', '/api/upload', { name: file.name, content: content });
+    }
+    await refresh(out.doc.id);
+    closeSidebar();
+    toast('Imported ' + file.name + ' as an editable doc.');
+  } catch(e){ toast(e.message, true); }
+});
+
+$('shareBtn').addEventListener('click', async function(){
+  var d = currentDoc(); if (!d) return;
+  var email = $('shareEmail').value.trim();
+  if (!email){ toast('Type an email first. Try maya@example.com.', true); return; }
+  try {
+    var out = await api('POST', '/api/docs/' + d.id + '/share', { email: email, role: $('shareRole').value });
+    $('shareEmail').value = '';
+    replaceDoc(out.doc); renderAll();
+    toast('Shared with ' + out.sharedWithUser.name + ' as ' + $('shareRole').value + '. Switch user at the top to see it.');
+  } catch(e){ toast(e.message, true); }
+});
+$('shareEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('shareBtn').click(); });
+
+$('commentBtn').addEventListener('click', async function(){
+  var d = currentDoc(); if (!d) return;
+  var text = $('commentText').value.trim();
+  if (!text){ toast('Write a comment first.', true); return; }
+  try {
+    var out = await api('POST', '/api/docs/' + d.id + '/comments', { text: text });
+    $('commentText').value = '';
+    replaceDoc(out.doc); renderAll();
+    toast('Comment posted.');
+  } catch(e){ toast(e.message, true); }
+});
+
+$('suggestionBtn').addEventListener('click', async function(){
+  var d = currentDoc(); if (!d) return;
+  var text = $('suggestionText').value.trim();
+  if (!text){ toast('Write the suggested text first.', true); return; }
+  try {
+    var out = await api('POST', '/api/docs/' + d.id + '/suggestions', { text: text });
+    $('suggestionText').value = '';
+    replaceDoc(out.doc); renderAll();
+    toast(canEditDoc(d) ? 'Suggestion sent. Accept it below to add it to the doc.' : 'Suggestion sent to the owner and editors.');
+  } catch(e){ toast(e.message, true); }
+});
+
+$('deleteBtn').addEventListener('click', async function(){
+  var d = currentDoc(); if (!d) return;
+  if (!confirm('Delete "' + d.title + '" for everyone? You can undo right after.')) return;
+  try {
+    await api('DELETE', '/api/docs/' + d.id);
+    var deletedId = d.id, deletedTitle = d.title;
+    state.currentId = null;
+    await refresh(null);
+    toast('Deleted "' + deletedTitle + '".', false, { label: 'Undo', fn: async function(){
+      try {
+        var out = await api('POST', '/api/docs/' + deletedId + '/undo-delete');
+        await refresh(out.doc.id);
+        toast('Doc restored.');
+      } catch(e){ toast(e.message, true); }
+    }});
+  } catch(e){ toast(e.message, true); }
+});
+
+$('exportMd').addEventListener('click', function(){
+  var d = currentDoc(); if (!d) return;
+  var md = htmlToMarkdown($('title').value.trim() || d.title, $('editor').innerHTML);
+  var blob = new Blob([md], { type: 'text/markdown' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (d.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'document') + '.md';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast('Markdown downloaded.');
+});
+$('exportPdf').addEventListener('click', function(){
+  if (!currentDoc()) return;
+  toast('Choose Save as PDF in the print window.');
+  setTimeout(function(){ window.print(); }, 350);
+});
+
+/* Keyboard shortcuts. Formatting only inside the editor and only when the
+   role can edit, so a viewer pressing Ctrl+B changes nothing. Ctrl+S saves
+   instead of opening the browser save dialog. Ctrl+K jumps to search. */
+function updatePressed(){
+  ['bold', 'italic', 'underline'].forEach(function(cmd){
+    var btn = document.querySelector('[data-cmd="' + cmd + '"]');
+    if (!btn) return;
+    var on = false;
+    try { on = document.queryCommandState(cmd); } catch(e){}
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+document.addEventListener('selectionchange', updatePressed);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && $('sidebar').classList.contains('open')){
+    closeSidebar(); $('docsToggle').focus(); return;
+  }
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  var key = String(e.key || '').toLowerCase();
+  if (key === 's'){
+    e.preventDefault();
+    if (canEditDoc(currentDoc())) save(true, true);
+    else toast('You are a viewer on this doc, so there is nothing to save.', true);
+    return;
+  }
+  if (key === 'k'){
+    e.preventDefault();
+    if (window.innerWidth <= 860 && !$('sidebar').classList.contains('open')) $('docsToggle').click();
+    $('search').focus(); $('search').select();
+    return;
+  }
+  var cmds = { b: 'bold', i: 'italic', u: 'underline' };
+  if (cmds[key] && document.activeElement === $('editor')){
+    e.preventDefault();
+    if (!canEditDoc(currentDoc())) return;
+    document.execCommand(cmds[key], false, null);
+    updatePressed(); queueSave();
+  }
+});
+$('shortcutsBtn').addEventListener('click', function(){
+  var dlg = $('shortcutsDialog');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+});
+$('shortcutsClose').addEventListener('click', function(){ $('shortcutsDialog').close(); });
+
+$('userSwitch').addEventListener('change', async function(){
+  state.me = { id: this.value };
+  state.currentId = null;
+  try {
+    await refresh(null);
+    toast('Now signed in as ' + state.me.name + '. Check Owned vs Shared with me.');
+  } catch(e){ toast(e.message, true); }
+});
+
+/* ---------- boot ---------- */
+(async function boot(){
+  state.me = { id: params.get('user') || 'lens' };
+  try {
+    await refresh(null);
+    setStatus('Saved');
+  } catch(e) {
+    // No server behind this page (static hosting). Same flows and rules on
+    // browser storage, so reviewers can still try everything.
+    state.localMode = true;
+    try { await refresh(null); setStatus('Saved in this browser'); }
+    catch(e2){ setStatus('Could not load'); toast(e2.message, true); }
+  }
+})();
+
+</script>
+</body>
+</html>
